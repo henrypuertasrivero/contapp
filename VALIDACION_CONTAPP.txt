@@ -5,7 +5,7 @@ Nota: Al instalar y abrir Contapp por primera vez se activa
 automaticamente 1 mes (30 dias) de prueba completa con todas
 las funciones habilitadas.
 
-Para activar o renovar por 3 meses (90 dias):
+Para activar o renovar por 1 mes (30 dias):
 1. Pega una clave sin usar de claves.json despues de CLAVE=
 2. Guarda este archivo (Ctrl+S)
 3. Abre Contapp (o pulsa "Validar TXT" en Mi Perfil)
