@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "claves": [
+    {
+      "key": "CTAP-AQ9D-X22K-AD82",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-HBMN-4BWU-8952",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-UM9Y-SBUT-0566",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-JY8H-289K-E64B",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-97R3-FFDM-472D",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-T2RV-3KPN-F467",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-WTD9-QX4G-54B1",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-347Z-D5N6-8CDF",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-B2LV-LY6W-DF5F",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    },
+    {
+      "key": "CTAP-M342-BDG8-D86D",
+      "duracionDias": 90,
+      "usada": false,
+      "usadaEn": null
+    }
+  ]
+}

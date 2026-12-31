@@ -1,0 +1,2058 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+  <title>ContApp · Sistema Contable Multi-Entidad</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+  <!-- Iconos (sprite SVG, estilo Feather) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" /></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.2" y1="4.2" x2="5.6" y2="5.6" /><line x1="18.4" y1="18.4" x2="19.8" y2="19.8" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.2" y1="19.8" x2="5.6" y2="18.4" /><line x1="18.4" y1="5.6" x2="19.8" y2="4.2" /></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></symbol>
+    <symbol id="i-align-left" viewBox="0 0 24 24"><line x1="17" y1="10" x2="3" y2="10" /><line x1="21" y1="6" x2="3" y2="6" /><line x1="21" y1="14" x2="3" y2="14" /><line x1="17" y1="18" x2="3" y2="18" /></symbol>
+    <symbol id="i-align-center" viewBox="0 0 24 24"><line x1="18" y1="10" x2="6" y2="10" /><line x1="21" y1="6" x2="3" y2="6" /><line x1="21" y1="14" x2="3" y2="14" /><line x1="18" y1="18" x2="6" y2="18" /></symbol>
+    <symbol id="i-align-right" viewBox="0 0 24 24"><line x1="21" y1="10" x2="7" y2="10" /><line x1="21" y1="6" x2="3" y2="6" /><line x1="21" y1="14" x2="3" y2="14" /><line x1="21" y1="18" x2="7" y2="18" /></symbol>
+    <symbol id="i-align-justify" viewBox="0 0 24 24"><line x1="21" y1="10" x2="3" y2="10" /><line x1="21" y1="6" x2="3" y2="6" /><line x1="21" y1="14" x2="3" y2="14" /><line x1="21" y1="18" x2="3" y2="18" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" /></symbol>
+  </svg>
+
+  <!-- Barra de título de la ventana (Electron) -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar__brand">
+      <img src="../assets/icon.png" class="brand-logo brand-logo--sm" alt="ContApp" />
+      <span id="titlebar-title" class="titlebar__title">ContApp · Sistema Contable Multi-Entidad</span>
+    </div>
+    <div class="titlebar__controls">
+      <button type="button" id="btn-global-ai" class="titlebar__btn titlebar__btn--ai" title="Asistente IA" aria-label="Abrir Asistente IA">
+        <svg class="icon icon--sm"><use href="#i-sparkles" /></svg>
+        <span class="titlebar__ai-label">IA</span>
+      </button>
+      <button type="button" id="btn-win-minimize" class="titlebar__btn" title="Minimizar" aria-label="Minimizar">
+        <svg class="icon icon--xs"><use href="#i-minus" /></svg>
+      </button>
+      <button type="button" id="btn-win-maximize" class="titlebar__btn" title="Maximizar" aria-label="Maximizar">
+        <svg class="icon icon--xs"><use id="win-maximize-icon" href="#i-square" /></svg>
+      </button>
+      <button type="button" id="btn-win-close" class="titlebar__btn titlebar__btn--close" title="Cerrar" aria-label="Cerrar">
+        <svg class="icon icon--xs"><use href="#i-x" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PANTALLA MAIN (Selección: Empresas vs Mi Dashboard)
+       ===================================================================== -->
+  <section id="screen-home" class="home-screen">
+    <div class="home-screen__container">
+      <div class="home-screen__topbar">
+        <div class="home-screen__brand">
+          <img src="../assets/icon.png" class="brand-logo brand-logo--lg" alt="ContApp" />
+          <div>
+            <h1 class="home-screen__title">ContApp</h1>
+            <p class="home-screen__subtitle">Suite Contable Multi-Entidad y Gestión Profesional del Contador</p>
+          </div>
+        </div>
+        <button id="btn-home-theme" class="btn btn--secondary btn--sm" title="Cambiar tema" type="button">
+          <svg class="icon"><use class="theme-icon-ref" href="#i-moon" /></svg>
+          <span>Tema</span>
+        </button>
+      </div>
+
+      <div class="home-grid">
+        <!-- Opción 1: Empresas -->
+        <article class="home-card" id="card-enter-companies">
+          <div class="home-card__head">
+            <div class="home-card__icon home-card__icon--primary">
+              <svg class="icon"><use href="#i-briefcase" /></svg>
+            </div>
+            <span id="home-companies-badge" class="badge badge--info">0 empresas</span>
+          </div>
+          <h2 class="home-card__title">Empresas</h2>
+          <p class="home-card__desc">
+            Contabilidad completa multi-entidad vinculada a Excel (.xlsx): Libro Diario, Libro Mayor,
+            Balance General, Estado de Resultados, Balanza de Comprobación, Plan de Cuentas y exportación PDF.
+          </p>
+          <div class="home-card__footer">
+            <button type="button" id="btn-enter-companies" class="btn btn--primary btn--block">
+              Entrar a Empresas
+            </button>
+          </div>
+        </article>
+
+        <!-- Opción 2: Mi Dashboard -->
+        <article class="home-card" id="card-enter-dashboard">
+          <div class="home-card__head">
+            <div class="home-card__icon home-card__icon--success">
+              <svg class="icon"><use href="#i-user" /></svg>
+            </div>
+            <span id="home-dashboard-badge" class="badge badge--success">Perfil del Contador</span>
+          </div>
+          <h2 class="home-card__title">Mi Dashboard</h2>
+          <p class="home-card__desc">
+            Espacio personal del contador: Mi Perfil, Dashboard de Ganado, Próximos Cobros, Contratos,
+            Configuración del IVA, Reportes del Mes, Resumen de Empresa Seleccionada y Periodos Activos.
+          </p>
+          <div class="home-card__footer">
+            <button type="button" id="btn-enter-dashboard" class="btn btn--primary btn--block">
+              Entrar a Mi Dashboard
+            </button>
+          </div>
+        </article>
+        <!-- Opción 3: Libros Compra y Venta (SENIAT) -->
+        <article class="home-card" id="card-enter-fiscal">
+          <div class="home-card__head">
+            <div class="home-card__icon home-card__icon--warning">
+              <svg class="icon"><use href="#i-percent" /></svg>
+            </div>
+            <span id="home-fiscal-badge" class="badge badge--warning">IVA · SENIAT</span>
+          </div>
+          <h2 class="home-card__title">Libros Compra / Venta</h2>
+          <p class="home-card__desc">
+            Módulo fiscal independiente según la Ley del IVA en Venezuela (Arts. 70–78):
+            Libro de Ventas, Libro de Compras, resumen por libro y reporte PDF horizontal.
+          </p>
+          <div class="home-card__footer">
+            <button type="button" id="btn-enter-fiscal" class="btn btn--primary btn--block">
+              Abrir Libros Fiscales
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MÓDULO 1: EMPRESAS (Contabilidad Multi-Entidad)
+       ===================================================================== -->
+  <div id="screen-companies" class="app-shell u-hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <span class="sidebar__brand">ContApp</span>
+        <button id="btn-toggle-sidebar" class="sidebar__toggle" title="Contraer/Expandir menú" type="button">
+          <svg class="icon"><use href="#i-chevron" /></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__company">
+        <span class="sidebar__company-label">Entidad activa</span>
+        <div id="active-company-name" class="sidebar__company-name" title="Ninguna seleccionada">Ninguna seleccionada</div>
+        <button id="btn-change-company" class="btn btn--secondary btn--sm btn--block" type="button">Cambiar</button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-item is-active" data-view="view-totales" title="Totales y Resumen" type="button">
+          <svg class="icon"><use href="#i-home" /></svg>
+          <span class="nav-item__text">Totales y Resumen</span>
+        </button>
+        <button class="nav-item" data-view="view-asientos" title="Asientos Contables" type="button">
+          <svg class="icon"><use href="#i-edit" /></svg>
+          <span class="nav-item__text">Asientos Contables</span>
+        </button>
+        <button class="nav-item" data-view="view-balance" title="Balance General" type="button">
+          <svg class="icon"><use href="#i-layers" /></svg>
+          <span class="nav-item__text">Balance General</span>
+        </button>
+        <button class="nav-item" data-view="view-resultados" title="Estado de Resultados" type="button">
+          <svg class="icon"><use href="#i-chart" /></svg>
+          <span class="nav-item__text">Estado de Resultados</span>
+        </button>
+        <button class="nav-item" data-view="view-comprobacion" title="Balance de Comprobación" type="button">
+          <svg class="icon"><use href="#i-file" /></svg>
+          <span class="nav-item__text">Balance Comprobación</span>
+        </button>
+        <button class="nav-item" data-view="view-cuentas" title="Plan de Cuentas" type="button">
+          <svg class="icon"><use href="#i-book" /></svg>
+          <span class="nav-item__text">Plan de Cuentas</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <span id="excel-status-tag" class="badge badge--success" title="Estado de sincronización Excel">Excel: Sincronizado</span>
+        <button id="btn-export-pdf" class="btn btn--primary btn--sm btn--block" title="Generar reportes en PDF" type="button">
+          <svg class="icon"><use href="#i-pdf" /></svg>
+          <span class="btn__text">Reportes PDF</span>
+        </button>
+        <button id="btn-open-folder" class="btn btn--secondary btn--sm btn--block" title="Abrir carpeta de archivos Excel" type="button">
+          <svg class="icon"><use href="#i-folder" /></svg>
+          <span class="btn__text">Carpeta Excel</span>
+        </button>
+        <button id="btn-go-fiscal-from-companies" class="btn btn--secondary btn--sm btn--block" title="Ir a Libros Compra / Venta" type="button">
+          <svg class="icon"><use href="#i-percent" /></svg>
+          <span class="btn__text">Libros IVA</span>
+        </button>
+        <button id="btn-go-dashboard" class="btn btn--secondary btn--sm btn--block" title="Ir a Mi Dashboard" type="button">
+          <svg class="icon"><use href="#i-user" /></svg>
+          <span class="btn__text">Mi Dashboard</span>
+        </button>
+        <button id="btn-go-home-from-companies" class="btn btn--secondary btn--sm btn--block" title="Volver a Inicio" type="button">
+          <svg class="icon"><use href="#i-grid" /></svg>
+          <span class="btn__text">Menú Principal</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenedor principal -->
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="topbar-title" class="topbar__title">Totales Generales</h1>
+          <div class="topbar__subtitle">ContApp · Contabilidad de Empresas</div>
+        </div>
+        <div class="topbar__actions">
+          <span id="topbar-company" class="badge badge--info">Sin entidad</span>
+          <button id="btn-toggle-theme" class="btn btn--secondary btn--sm" title="Cambiar tema" type="button">
+            <svg class="icon"><use id="theme-icon" class="theme-icon-ref" href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Modal: reportes PDF -->
+      <div id="pdf-modal" class="modal">
+        <div class="modal__dialog modal__dialog--sm">
+          <div class="modal__header">
+            <h2 class="card__title">Generar reporte PDF</h2>
+            <button id="btn-pdf-close" class="btn btn--secondary btn--sm" type="button" aria-label="Cerrar">✕</button>
+          </div>
+          <div class="modal__body">
+            <p class="u-text-muted">Selecciona los reportes a incluir. Se genera un único PDF con una sección por reporte.</p>
+            <div class="check-list">
+              <label class="check"><input type="checkbox" value="mayor" checked /> Libro Mayor</label>
+              <label class="check"><input type="checkbox" value="diario" checked /> Libro Diario</label>
+              <label class="check"><input type="checkbox" value="comprobacion" checked /> Balance de Comprobación</label>
+              <label class="check"><input type="checkbox" value="resultados" checked /> Estado de Ganancias y Pérdidas</label>
+              <label class="check"><input type="checkbox" value="balance" checked /> Balance General</label>
+              <label class="check"><input type="checkbox" value="ventas" /> Libro de Ventas (IVA Venezuela)</label>
+              <label class="check"><input type="checkbox" value="compras" /> Libro de Compras (IVA Venezuela)</label>
+            </div>
+            <div class="modal__actions">
+              <button id="btn-pdf-all" class="btn btn--secondary btn--sm" type="button">Marcar / desmarcar todos</button>
+              <button id="btn-pdf-generate" class="btn btn--primary" type="button">Generar PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- VISTA: Totales -->
+        <section id="view-totales" class="view is-active" data-title="Totales Generales">
+          <div class="stat-grid">
+            <div class="stat stat--info">
+              <div class="stat__label">Total Activos</div>
+              <div id="kpi-activos" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--warning">
+              <div class="stat__label">Total Pasivos</div>
+              <div id="kpi-pasivos" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--primary">
+              <div class="stat__label">Patrimonio Neto Total</div>
+              <div id="kpi-patrimonio" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--success">
+              <div class="stat__label">Utilidad del Ejercicio</div>
+              <div id="kpi-utilidad" class="stat__value">$0.00</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Totales Generales</h2>
+                <p class="card__subtitle">Consolidado contable de la entidad activa</p>
+              </div>
+              <span id="totales-equation-badge" class="badge badge--success">Ecuación Cuadrada</span>
+            </div>
+
+            <div class="report-grid">
+              <div class="report">
+                <div class="report__header"><span>Ecuación Contable</span><span>Importe ($)</span></div>
+                <div class="report__row"><span>Total Activos</span><strong id="resumen-activos" class="u-text-info">$0.00</strong></div>
+                <div class="report__row"><span>Total Pasivos</span><strong id="resumen-pasivos" class="u-text-warning">$0.00</strong></div>
+                <div class="report__row"><span>Patrimonio + Utilidad</span><strong id="resumen-patrimonio" class="u-text-primary">$0.00</strong></div>
+                <div class="report__row report__row--total"><span>Pasivo + Patrimonio</span><span id="resumen-pasivo-patrimonio">$0.00</span></div>
+              </div>
+
+              <div class="report">
+                <div class="report__header"><span>Movimientos Contables</span><span>Importe / Cantidad</span></div>
+                <div class="report__row"><span>Total Movimientos Debe</span><strong id="resumen-total-debe" class="u-text-info">$0.00</strong></div>
+                <div class="report__row"><span>Total Movimientos Haber</span><strong id="resumen-total-haber" class="u-text-success">$0.00</strong></div>
+                <div class="report__row"><span>Asientos Registrados</span><strong id="resumen-total-asientos">0 asientos</strong></div>
+                <div class="report__row report__row--total report__row--action">
+                  <button id="btn-go-to-entry" class="btn btn--primary btn--block" type="button">+ Registrar Nuevo Asiento</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA: Asientos -->
+        <section id="view-asientos" class="view" data-title="Asientos Contables">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Asistente IA · DeepSeek</h2>
+                <p class="card__subtitle">Sube una foto, PDF, Word (.docx) o Excel y corrige el borrador por chat</p>
+              </div>
+              <div class="card__tools">
+                <span id="ai-status-badge" class="badge badge--success">Listo · DeepSeek</span>
+              </div>
+            </div>
+
+            <div class="ai-grid">
+              <div class="ai-upload">
+                <div id="ai-dropzone" class="ai-dropzone" role="button" tabindex="0" title="Haz clic o arrastra una imagen o documento">
+                  <img id="ai-preview" class="ai-preview u-hidden" alt="Vista previa del documento" />
+                  <div id="ai-doc-preview" class="ai-doc-preview u-hidden">
+                    <svg class="icon"><use href="#i-file" /></svg>
+                    <div id="ai-doc-badge" class="badge badge--info">Documento</div>
+                    <div id="ai-doc-meta" class="ai-upload__meta"></div>
+                  </div>
+                  <div id="ai-dropzone-empty">
+                    <svg class="icon"><use href="#i-image" /></svg>
+                    <div>Arrastra una foto, PDF, Word o Excel</div>
+                    <div class="ai-upload__meta">PNG, JPG, WEBP, PDF, DOCX, XLSX, XLS, CSV</div>
+                  </div>
+                </div>
+                <div id="ai-image-name" class="ai-upload__meta u-hidden"></div>
+                <input type="text" id="ai-analyze-note" class="form-control" placeholder="Nota opcional (ej: factura de compra con IVA 16%)" />
+                <div class="ai-upload__actions">
+                  <button type="button" id="btn-ai-pick" class="btn btn--secondary btn--sm">Subir Archivo</button>
+                  <button type="button" id="btn-ai-clear-img" class="btn btn--danger btn--sm u-hidden">Quitar</button>
+                  <button type="button" id="btn-ai-analyze" class="btn btn--primary btn--sm" disabled>
+                    <svg class="icon icon--sm"><use href="#i-sparkles" /></svg>
+                    <span>Analizar Archivo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ai-chat">
+                <div id="ai-chat-messages" class="ai-chat__messages">
+                  <div class="ai-msg ai-msg--assistant">Sube una foto de un asiento o factura para proponer el registro, o escríbeme una corrección sobre el asiento cargado.</div>
+                </div>
+                <form id="ai-chat-form" class="ai-chat__form">
+                  <input type="text" id="ai-chat-input" class="form-control" placeholder="Ej: cambia la cuenta a combustible o desglosa el IVA..." />
+                  <button type="submit" id="btn-ai-send" class="btn btn--primary btn--sm">
+                    <svg class="icon icon--sm"><use href="#i-send" /></svg>
+                    <span>Enviar</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 id="entry-form-title" class="card__title">Nuevo Asiento Contable</h2>
+                <p id="entry-form-mode" class="card__subtitle u-hidden">Editando asiento existente. Revisa y guarda para actualizar en Excel.</p>
+              </div>
+              <div class="entry-edit-actions">
+                <button type="button" id="btn-cancel-edit-entry" class="btn btn--secondary btn--sm u-hidden">Cancelar edición</button>
+                <span id="form-balance-badge" class="badge badge--danger">Sin datos</span>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--entry">
+              <div class="form-group">
+                <label class="form-label" for="entry-code">Código Asiento (Manual)</label>
+                <input type="text" id="entry-code" class="form-control" placeholder="Ej: AS-001" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="entry-date">Fecha Contable</label>
+                <input type="date" id="entry-date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="entry-concept">Descripción</label>
+                <input type="text" id="entry-concept" class="form-control" placeholder="Ej: Venta de mercancía o pago de servicios..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table table--entry">
+                <thead>
+                  <tr>
+                    <th class="u-w-50">Cuenta Contable</th>
+                    <th class="u-w-22">Debe ($)</th>
+                    <th class="u-w-22">Haber ($)</th>
+                    <th class="u-w-6 u-text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="entry-lines-body"></tbody>
+              </table>
+            </div>
+
+            <div class="balance-bar">
+              <button type="button" id="btn-add-line" class="btn btn--secondary">+ Agregar Partida</button>
+              <div class="balance-bar__totals">
+                <div>Total Debe: <strong id="form-total-debit" class="u-text-info">$0.00</strong></div>
+                <div>Total Haber: <strong id="form-total-credit" class="u-text-success">$0.00</strong></div>
+                <div>Diferencia: <strong id="form-diff-amount" class="u-text-danger">$0.00</strong></div>
+                <button type="button" id="btn-save-entry" class="btn btn--primary" disabled>Guardar Asiento en Excel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Libro Diario &bull; Historial de Asientos</h2>
+              <span id="entries-count-badge" class="u-text-muted">0 asientos</span>
+            </div>
+            <div id="entries-history-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Libro Mayor</h2>
+                <p class="card__subtitle">Movimientos y saldo acumulado por cuenta</p>
+              </div>
+              <div class="card__tools">
+                <select id="ledger-filter" class="form-control" aria-label="Filtrar cuenta"></select>
+                <span id="ledger-count-badge" class="badge badge--info">0 cuentas</span>
+              </div>
+            </div>
+            <div id="ledger-list"></div>
+          </div>
+        </section>
+
+        <!-- VISTA: Balance General -->
+        <section id="view-balance" class="view" data-title="Balance General">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Balance General</h2>
+              <span id="bg-balance-status-badge" class="badge badge--success">Cuadrado</span>
+            </div>
+
+            <div class="report-grid">
+              <div class="report">
+                <div class="report__header"><span>ACTIVO</span><span>Importe ($)</span></div>
+                <div class="report__group-title">Activo Corriente</div>
+                <div id="bg-activos-corrientes"></div>
+                <div class="report__row report__row--subtotal"><span>Total Activo Corriente</span><span id="bg-subtotal-activo-corr">$0.00</span></div>
+
+                <div class="report__group-title">Activo No Corriente</div>
+                <div id="bg-activos-nocorrientes"></div>
+                <div class="report__row report__row--subtotal"><span>Total Activo No Corriente</span><span id="bg-subtotal-activo-nocorr">$0.00</span></div>
+
+                <div class="report__row report__row--total"><span>TOTAL ACTIVO</span><span id="bg-total-activo">$0.00</span></div>
+              </div>
+
+              <div class="report">
+                <div class="report__header"><span>PASIVO Y PATRIMONIO</span><span>Importe ($)</span></div>
+                <div class="report__group-title">Pasivo Corriente</div>
+                <div id="bg-pasivos-corrientes"></div>
+                <div class="report__row report__row--subtotal"><span>Total Pasivo Corriente</span><span id="bg-subtotal-pasivo-corr">$0.00</span></div>
+
+                <div class="report__group-title">Pasivo No Corriente</div>
+                <div id="bg-pasivos-nocorrientes"></div>
+                <div class="report__row report__row--subtotal"><span>Total Pasivo No Corriente</span><span id="bg-subtotal-pasivo-nocorr">$0.00</span></div>
+                <div class="report__row report__row--subtotal u-text-warning"><span>TOTAL PASIVO</span><span id="bg-total-pasivo">$0.00</span></div>
+
+                <div class="report__group-title">Patrimonio Neto</div>
+                <div id="bg-patrimonio-list"></div>
+                <div class="report__row report__row--subtotal"><span>TOTAL PATRIMONIO NETO</span><span id="bg-total-patrimonio">$0.00</span></div>
+
+                <div class="report__row report__row--total"><span>TOTAL PASIVO Y PATRIMONIO</span><span id="bg-total-pasivo-patrimonio">$0.00</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA: Estado de Resultados -->
+        <section id="view-resultados" class="view" data-title="Estado de Resultados">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Estado de Resultados (Pérdidas y Ganancias)</h2>
+            </div>
+
+            <div class="report report--narrow">
+              <div class="report__header"><span>Concepto Contable</span><span>Importe ($)</span></div>
+
+              <div class="report__group-title u-text-info">(+) Ingresos Operacionales</div>
+              <div id="report-ingresos-list"></div>
+              <div class="report__row report__row--subtotal"><span>Total Ingresos</span><span id="er-total-ingresos">$0.00</span></div>
+
+              <div class="report__group-title">(-) Costo de Ventas</div>
+              <div id="report-costos-list"></div>
+              <div class="report__row report__row--subtotal"><span>Total Costo de Ventas</span><span id="er-total-costos">$0.00</span></div>
+
+              <div class="report__row report__row--highlight"><span>UTILIDAD BRUTA</span><span id="er-utilidad-bruta">$0.00</span></div>
+
+              <div class="report__group-title u-text-warning">(-) Gastos Operativos y de Administración</div>
+              <div id="report-gastos-list"></div>
+              <div class="report__row report__row--subtotal"><span>Total Gastos Operativos</span><span id="er-total-gastos">$0.00</span></div>
+
+              <div class="report__row report__row--total"><span>UTILIDAD NETA DEL EJERCICIO</span><span id="er-utilidad-neta">$0.00</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA: Balanza de Comprobación -->
+        <section id="view-comprobacion" class="view" data-title="Balanza de Comprobación">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Balanza de Comprobación</h2>
+                <p class="card__subtitle">Estructura de movimientos y saldos del Libro Mayor</p>
+              </div>
+              <span id="comp-balance-status-badge" class="badge badge--success">Movimientos y Saldos Cuadrados</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table table--grid">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="u-w-34">Nombre de las cuentas</th>
+                    <th rowspan="2" class="u-text-center u-w-12">Folio del Mayor</th>
+                    <th colspan="2" class="u-text-center u-w-27">Movimientos</th>
+                    <th colspan="2" class="u-text-center u-w-27">Saldos</th>
+                  </tr>
+                  <tr>
+                    <th class="u-text-right u-w-13">Debe</th>
+                    <th class="u-text-right u-w-13">Haber</th>
+                    <th class="u-text-right u-w-13">Deudor</th>
+                    <th class="u-text-right u-w-13">Acreedor</th>
+                  </tr>
+                </thead>
+                <tbody id="comprobacion-body"></tbody>
+                <tfoot>
+                  <tr class="table__foot">
+                    <td colspan="2">SUMAS</td>
+                    <td id="comp-sum-debe" class="u-text-right u-text-info">$0.00</td>
+                    <td id="comp-sum-haber" class="u-text-right u-text-success">$0.00</td>
+                    <td id="comp-sum-deudor" class="u-text-right u-text-info">$0.00</td>
+                    <td id="comp-sum-acreedor" class="u-text-right u-text-success">$0.00</td>
+                  </tr>
+                  <tr class="table__foot table__foot--note">
+                    <td colspan="2">UTILIDAD DEL EJERCICIO</td>
+                    <td class="u-text-right">-</td>
+                    <td class="u-text-right">-</td>
+                    <td id="comp-utilidad-deudor" class="u-text-right u-text-info">-</td>
+                    <td id="comp-utilidad-acreedor" class="u-text-right u-text-success">-</td>
+                  </tr>
+                  <tr class="table__foot table__foot--total">
+                    <td colspan="2">TOTALES</td>
+                    <td id="comp-tot-debe" class="u-text-right u-text-info">$0.00</td>
+                    <td id="comp-tot-haber" class="u-text-right u-text-success">$0.00</td>
+                    <td id="comp-tot-deudor" class="u-text-right u-text-info">$0.00</td>
+                    <td id="comp-tot-acreedor" class="u-text-right u-text-success">$0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA: Plan de Cuentas -->
+        <section id="view-cuentas" class="view" data-title="Plan de Cuentas">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Plan de Cuentas</h2>
+                <p class="card__subtitle">Catálogo y gestión de cuentas contables de la entidad</p>
+              </div>
+              <span id="cuentas-count-badge" class="badge badge--success">0 cuentas</span>
+            </div>
+
+            <div class="card card--flat">
+              <h3 class="card__title u-mb-4">+ Registrar Nueva Cuenta</h3>
+              <div class="form-grid form-grid--account">
+                <div class="form-group">
+                  <label class="form-label" for="new-account-name">Nombre de la Cuenta</label>
+                  <input type="text" id="new-account-name" class="form-control" placeholder="Ej: Publicidad y Marketing, Honorarios Profesionales..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-account-category">Clasificación Contable</label>
+                  <select id="new-account-category" class="form-control">
+                    <option value="ACTIVO|Activo Corriente">Activo Corriente</option>
+                    <option value="ACTIVO|Activo No Corriente">Activo No Corriente</option>
+                    <option value="PASIVO|Pasivo Corriente">Pasivo Corriente</option>
+                    <option value="PASIVO|Pasivo No Corriente">Pasivo No Corriente</option>
+                    <option value="PATRIMONIO|Patrimonio Neto">Patrimonio Neto</option>
+                    <option value="INGRESO|Ingresos Operacionales">Ingresos Operacionales</option>
+                    <option value="INGRESO|Ingresos No Operacionales">Ingresos No Operacionales</option>
+                    <option value="GASTO|Costos de Venta">Costos de Venta</option>
+                    <option value="GASTO|Gastos de Operación">Gastos de Operación</option>
+                    <option value="GASTO|Gastos Financieros">Gastos Financieros</option>
+                  </select>
+                </div>
+                <button type="button" id="btn-add-account" class="btn btn--primary">Guardar Cuenta</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <input type="text" id="search-accounts" class="form-control toolbar__search" placeholder="Buscar cuenta contable..." />
+              <button id="btn-reset-accounts" class="btn btn--secondary btn--sm" title="Restaurar catálogo base" type="button">
+                <svg class="icon"><use href="#i-repeat" /></svg>
+                Restaurar Cuentas Base
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="u-w-12">Código</th>
+                    <th>Nombre de Cuenta</th>
+                    <th class="u-w-35">Clasificación</th>
+                    <th class="u-text-center u-w-15">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="cuentas-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MÓDULO 2: MI DASHBOARD (Perfil y Gestión del Contador)
+       ===================================================================== -->
+  <div id="screen-dashboard" class="app-shell u-hidden">
+    <aside class="sidebar" id="sidebar-dashboard">
+      <div class="sidebar__header">
+        <span class="sidebar__brand">ContApp</span>
+        <button id="btn-toggle-sidebar-dash" class="sidebar__toggle" title="Contraer/Expandir menú" type="button">
+          <svg class="icon"><use href="#i-chevron" /></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__company">
+        <span class="sidebar__company-label">Contador titular</span>
+        <div id="dash-sidebar-name" class="sidebar__company-name">Contador Público</div>
+        <span id="dash-sidebar-cpc" class="u-text-muted">CPC: Sin definir</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-item dash-nav-item is-active" data-dash-view="dash-view-resumen" title="Panel General" type="button">
+          <svg class="icon"><use href="#i-home" /></svg>
+          <span class="nav-item__text">Panel General</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-cobros" title="Ganado y Próximos Cobros" type="button">
+          <svg class="icon"><use href="#i-dollar" /></svg>
+          <span class="nav-item__text">Ganado y Cobros</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-contratos" title="Contratos" type="button">
+          <svg class="icon"><use href="#i-briefcase" /></svg>
+          <span class="nav-item__text">Contratos</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-reportes" title="Reportes del Mes" type="button">
+          <svg class="icon"><use href="#i-calendar" /></svg>
+          <span class="nav-item__text">Reportes del Mes</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-recordatorios" title="Recordatorios" type="button">
+          <svg class="icon"><use href="#i-bell" /></svg>
+          <span class="nav-item__text">Recordatorios</span>
+          <span id="dash-reminders-nav-badge" class="badge badge--warning nav-badge u-hidden">0</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-iva" title="Configuración del IVA" type="button">
+          <svg class="icon"><use href="#i-percent" /></svg>
+          <span class="nav-item__text">Configuración IVA</span>
+        </button>
+        <button class="nav-item dash-nav-item" data-dash-view="dash-view-perfil" title="Mi Perfil" type="button">
+          <svg class="icon"><use href="#i-user" /></svg>
+          <span class="nav-item__text">Mi Perfil</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button id="btn-go-companies" class="btn btn--primary btn--sm btn--block" title="Ir al módulo Empresas" type="button">
+          <svg class="icon"><use href="#i-briefcase" /></svg>
+          <span class="btn__text">Ir a Empresas</span>
+        </button>
+        <button id="btn-go-fiscal-from-dashboard" class="btn btn--secondary btn--sm btn--block" title="Ir a Libros Compra / Venta" type="button">
+          <svg class="icon"><use href="#i-percent" /></svg>
+          <span class="btn__text">Libros IVA</span>
+        </button>
+        <button id="btn-go-home-from-dashboard" class="btn btn--secondary btn--sm btn--block" title="Volver al Menú Principal" type="button">
+          <svg class="icon"><use href="#i-grid" /></svg>
+          <span class="btn__text">Menú Principal</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="dash-topbar-title" class="topbar__title">Mi Dashboard · Panel General</h1>
+          <div class="topbar__subtitle">Gestión Personal del Contador, Honorarios, IVA y Empresas</div>
+        </div>
+        <div class="topbar__actions">
+          <span id="dash-iva-badge" class="badge badge--info">IVA: 16%</span>
+          <button id="btn-dash-theme" class="btn btn--secondary btn--sm" title="Cambiar tema" type="button">
+            <svg class="icon"><use class="theme-icon-ref" href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ===============================================================
+             DASH VISTA 1: PANEL GENERAL (Todo integrado + Empresas y Periodos)
+             =============================================================== -->
+        <section id="dash-view-resumen" class="view dash-view is-active" data-title="Mi Dashboard · Panel General">
+          <!-- KPIs: Dashboard de Ganado -->
+          <div class="stat-grid">
+            <div class="stat stat--success">
+              <div class="stat__label">Total Ganado (Cobrado)</div>
+              <div id="dash-kpi-ganado" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--warning">
+              <div class="stat__label">Próximos Cobros (Pendiente)</div>
+              <div id="dash-kpi-pendiente" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--primary">
+              <div class="stat__label">Contratos Activos (Mensual)</div>
+              <div id="dash-kpi-contratos" class="stat__value">$0.00</div>
+            </div>
+            <div class="stat stat--info">
+              <div class="stat__label">Empresas Gestionadas</div>
+              <div id="dash-kpi-empresas" class="stat__value">0</div>
+            </div>
+          </div>
+
+          <!-- Resumen General de la Empresa Seleccionada -->
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Resumen General de la Empresa Seleccionada</h2>
+                <p class="card__subtitle">Vista rápida de los indicadores contables de la empresa consultada</p>
+              </div>
+              <div class="card__tools">
+                <select id="dash-company-selector" class="form-control" aria-label="Seleccionar empresa para resumen"></select>
+                <button type="button" id="btn-dash-open-selected-company" class="btn btn--primary btn--sm">Abrir Contabilidad</button>
+              </div>
+            </div>
+
+            <div class="report-grid">
+              <div class="report">
+                <div class="report__header"><span>Indicador Financiero</span><span>Monto ($)</span></div>
+                <div class="report__row"><span>Total Activos</span><strong id="dash-comp-activos" class="u-text-info">$0.00</strong></div>
+                <div class="report__row"><span>Total Pasivos</span><strong id="dash-comp-pasivos" class="u-text-warning">$0.00</strong></div>
+                <div class="report__row"><span>Patrimonio Neto + Utilidad</span><strong id="dash-comp-patrimonio" class="u-text-primary">$0.00</strong></div>
+                <div class="report__row report__row--total"><span>Utilidad del Ejercicio</span><span id="dash-comp-utilidad">$0.00</span></div>
+              </div>
+
+              <div class="report">
+                <div class="report__header"><span>Estado Operativo y Periodo</span><span>Detalle</span></div>
+                <div class="report__row"><span>RIF / Identificador</span><strong id="dash-comp-rif" class="u-mono">-</strong></div>
+                <div class="report__row"><span>Periodo Activo</span><strong id="dash-comp-periodo" class="u-text-primary">-</strong></div>
+                <div class="report__row"><span>Asientos Registrados</span><strong id="dash-comp-asientos">0 asientos</strong></div>
+                <div class="report__row report__row--total"><span>Archivo Excel</span><span id="dash-comp-excel">Sin archivo</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empresas que se están gestionando junto a sus periodos -->
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Empresas Gestionadas y sus Periodos</h2>
+                <p class="card__subtitle">Control de periodos contables activos y acceso directo por entidad</p>
+              </div>
+              <span id="dash-companies-count-badge" class="badge badge--info">0 empresas</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="u-w-15">RIF</th>
+                    <th>Razón Social / Empresa</th>
+                    <th class="u-w-22">Periodo Contable</th>
+                    <th class="u-w-22">Último Excel</th>
+                    <th class="u-text-center u-w-15">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-companies-periods-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Resumen rápido: Recordatorios urgentes -->
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Recordatorios y Alertas</h2>
+                <p class="card__subtitle">Pagos pendientes, trabajos sin terminar, cobros y avisos programados</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" data-dash-jump="dash-view-recordatorios">Ver todos</button>
+            </div>
+            <div id="dash-reminders-mini"></div>
+          </div>
+
+          <!-- Resumen rápido: Próximos Cobros y Reportes del Mes -->
+          <div class="report-grid">
+            <div class="card">
+              <div class="card__header">
+                <div>
+                  <h2 class="card__title">Próximos Cobros Pendientes</h2>
+                  <p class="card__subtitle">Honorarios por cobrar próximamente</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" data-dash-jump="dash-view-cobros">Ver todos</button>
+              </div>
+              <div id="dash-upcoming-payments-mini"></div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <div>
+                  <h2 class="card__title">Estado de Reportes del Mes</h2>
+                  <p class="card__subtitle">Entregables fiscales y contables</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" data-dash-jump="dash-view-reportes">Gestionar</button>
+              </div>
+              <div id="dash-monthly-reports-mini"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 2: GANADO Y PRÓXIMOS COBROS
+             =============================================================== -->
+        <section id="dash-view-cobros" class="view dash-view" data-title="Mi Dashboard · Ganado y Próximos Cobros">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">+ Programar Cobro / Honorario</h2>
+                <p class="card__subtitle">Registra cobros pendientes o pagos recibidos de tus clientes</p>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--dash-4">
+              <div class="form-group">
+                <label class="form-label" for="cobro-empresa">Empresa / Cliente</label>
+                <input type="text" id="cobro-empresa" class="form-control" placeholder="Ej: Inversiones Globales C.A." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cobro-concepto">Concepto / Periodo</label>
+                <input type="text" id="cobro-concepto" class="form-control" placeholder="Ej: Iguala Mensual Nov 2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cobro-monto">Monto ($)</label>
+                <input type="number" id="cobro-monto" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cobro-fecha">Fecha Vencimiento</label>
+                <input type="date" id="cobro-fecha" class="form-control" />
+              </div>
+            </div>
+            <div class="balance-bar">
+              <span class="u-text-muted">Los cobros marcados como "Cobrado" se suman automáticamente a tu Total Ganado.</span>
+              <button type="button" id="btn-add-cobro" class="btn btn--primary">+ Registrar Cobro</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Listado de Cobros y Ganancias</h2>
+              <span id="cobros-count-badge" class="badge badge--info">0 registros</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Cliente / Empresa</th>
+                    <th>Concepto</th>
+                    <th class="u-w-15">Vencimiento</th>
+                    <th class="u-text-right u-w-15">Monto ($)</th>
+                    <th class="u-text-center u-w-15">Estado</th>
+                    <th class="u-text-center u-w-22">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="cobros-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 3: CONTRATOS
+             =============================================================== -->
+        <section id="dash-view-contratos" class="view dash-view" data-title="Mi Dashboard · Contratos">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">+ Nuevo Contrato Profesional</h2>
+                <p class="card__subtitle">Acuerdos de servicios contables, auditoría o asesoría tributaria</p>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--dash-4">
+              <div class="form-group">
+                <label class="form-label" for="contrato-empresa">Empresa / Cliente</label>
+                <input type="text" id="contrato-empresa" class="form-control" placeholder="Ej: Transporte Los Andes C.A." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contrato-servicio">Plan / Servicio</label>
+                <input type="text" id="contrato-servicio" class="form-control" placeholder="Ej: Contabilidad + Declaraciones IVA/ISLR" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contrato-honorario">Honorario Mensual ($)</label>
+                <input type="number" id="contrato-honorario" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contrato-fin">Vigencia Hasta</label>
+                <input type="date" id="contrato-fin" class="form-control" />
+              </div>
+            </div>
+            <div class="balance-bar">
+              <span class="u-text-muted">Puedes generar un cobro mensual directo desde cualquier contrato activo.</span>
+              <button type="button" id="btn-add-contrato" class="btn btn--primary">+ Guardar Contrato</button>
+            </div>
+          </div>
+
+          <div class="card" id="doc-generator-card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Generador de Contratos (Editor tipo Word)</h2>
+                <p class="card__subtitle">Redacta con plantillas editables, inserta variables de empresa y perfil, y exporta a PDF</p>
+              </div>
+              <span id="doc-mode-badge" class="badge badge--info">Modo Edición</span>
+            </div>
+
+            <div class="doc-controls">
+              <div class="form-group">
+                <label class="form-label" for="doc-template-select">Plantilla</label>
+                <select id="doc-template-select" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-company-select">Empresa (variables)</label>
+                <select id="doc-company-select" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-contract-select">Contrato vinculado</label>
+                <select id="doc-contract-select" class="form-control"></select>
+              </div>
+              <button type="button" id="btn-doc-toggle-preview" class="btn btn--secondary">Vista previa</button>
+            </div>
+
+            <div class="doc-toolbar" id="doc-toolbar">
+              <div class="doc-toolbar__group">
+                <select id="doc-block-format" class="form-control doc-toolbar__select" title="Estilo de párrafo">
+                  <option value="p">Párrafo normal</option>
+                  <option value="h1">Título</option>
+                  <option value="h2">Subtítulo</option>
+                  <option value="h3">Encabezado 3</option>
+                </select>
+              </div>
+              <div class="doc-toolbar__group">
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="bold" title="Negrita">B</button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="italic" title="Cursiva"><em>I</em></button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="underline" title="Subrayado"><u>U</u></button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="strikeThrough" title="Tachado"><s>S</s></button>
+              </div>
+              <div class="doc-toolbar__group">
+                <button type="button" class="doc-toolbar__btn" data-doc-align="left" title="Alinear a la izquierda">
+                  <svg class="icon icon--sm"><use href="#i-align-left" /></svg>
+                </button>
+                <button type="button" class="doc-toolbar__btn" data-doc-align="center" title="Centrar">
+                  <svg class="icon icon--sm"><use href="#i-align-center" /></svg>
+                </button>
+                <button type="button" class="doc-toolbar__btn" data-doc-align="right" title="Alinear a la derecha">
+                  <svg class="icon icon--sm"><use href="#i-align-right" /></svg>
+                </button>
+                <button type="button" class="doc-toolbar__btn" data-doc-align="justify" title="Justificar">
+                  <svg class="icon icon--sm"><use href="#i-align-justify" /></svg>
+                </button>
+              </div>
+              <div class="doc-toolbar__group">
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="insertUnorderedList" title="Lista con viñetas">
+                  <svg class="icon icon--sm"><use href="#i-list" /></svg>
+                </button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="insertOrderedList" title="Lista numerada">1.</button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="insertHorizontalRule" title="Línea divisoria">—</button>
+              </div>
+              <div class="doc-toolbar__group">
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="undo" title="Deshacer">↶</button>
+                <button type="button" class="doc-toolbar__btn" data-doc-cmd="redo" title="Rehacer">↷</button>
+              </div>
+              <div class="doc-toolbar__group doc-toolbar__group--vars">
+                <select id="doc-variable-select" class="form-control doc-toolbar__select doc-toolbar__select--vars" aria-label="Seleccionar variable">
+                  <optgroup label="Empresa">
+                    <option value="{{empresa.nombre}}">Empresa · Nombre / Razón Social</option>
+                    <option value="{{empresa.rif}}">Empresa · RIF</option>
+                    <option value="{{empresa.periodo}}">Empresa · Periodo contable</option>
+                  </optgroup>
+                  <optgroup label="Perfil del Contador">
+                    <option value="{{perfil.nombre}}">Perfil · Nombre completo</option>
+                    <option value="{{perfil.cpc}}">Perfil · N° CPC / Colegiatura</option>
+                    <option value="{{perfil.rif}}">Perfil · RIF personal / firma</option>
+                    <option value="{{perfil.firma}}">Perfil · Despacho / Firma</option>
+                    <option value="{{perfil.correo}}">Perfil · Correo electrónico</option>
+                    <option value="{{perfil.telefono}}">Perfil · Teléfono</option>
+                    <option value="{{perfil.especialidad}}">Perfil · Especialidad</option>
+                    <option value="{{perfil.tarifa}}">Perfil · Tarifa base ($)</option>
+                  </optgroup>
+                  <optgroup label="Contrato y Fecha">
+                    <option value="{{contrato.servicio}}">Contrato · Servicio / Plan</option>
+                    <option value="{{contrato.honorario}}">Contrato · Honorario mensual ($)</option>
+                    <option value="{{contrato.vigencia}}">Contrato · Vigencia hasta</option>
+                    <option value="{{fecha.hoy}}">Fecha · Hoy</option>
+                    <option value="{{fecha.mes_actual}}">Fecha · Mes actual</option>
+                  </optgroup>
+                </select>
+                <button type="button" id="btn-doc-insert-var" class="btn btn--secondary btn--sm">+ Insertar</button>
+              </div>
+            </div>
+
+            <div class="doc-workspace">
+              <div id="doc-editor" class="doc-page" contenteditable="true" spellcheck="true" aria-label="Editor de contrato"></div>
+            </div>
+
+            <div class="doc-actions">
+              <div class="doc-actions__group">
+                <input type="text" id="doc-template-name" class="form-control doc-template-name" placeholder="Nombre de la plantilla..." />
+                <button type="button" id="btn-doc-save-tpl" class="btn btn--secondary btn--sm">Guardar plantilla</button>
+                <button type="button" id="btn-doc-new-tpl" class="btn btn--secondary btn--sm">Guardar como nueva</button>
+                <button type="button" id="btn-doc-delete-tpl" class="btn btn--danger btn--sm">Eliminar plantilla</button>
+              </div>
+              <button type="button" id="btn-doc-export-pdf" class="btn btn--primary">
+                <svg class="icon icon--sm"><use href="#i-pdf" /></svg>
+                <span>Exportar Contrato a PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Contratos Vigentes e Históricos</h2>
+              <span id="contratos-count-badge" class="badge badge--primary">0 contratos</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Empresa / Cliente</th>
+                    <th>Servicio Contratado</th>
+                    <th class="u-text-right u-w-15">Honorario ($/mes)</th>
+                    <th class="u-w-15">Vigencia</th>
+                    <th class="u-text-center u-w-12">Estado</th>
+                    <th class="u-text-center u-w-22">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="contratos-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 4: REPORTES DEL MES
+             =============================================================== -->
+        <section id="dash-view-reportes" class="view dash-view" data-title="Mi Dashboard · Reportes del Mes">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">+ Agregar Reporte / Obligación del Mes</h2>
+                <p class="card__subtitle">Control de cierres mensuales, declaraciones de IVA, ISLR y libros legales</p>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--dash-4">
+              <div class="form-group">
+                <label class="form-label" for="rep-empresa">Empresa</label>
+                <input type="text" id="rep-empresa" class="form-control" placeholder="Ej: J-12345678-0 · Empresa" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rep-tipo">Tipo de Reporte</label>
+                <select id="rep-tipo" class="form-control">
+                  <option value="Declaración IVA">Declaración IVA</option>
+                  <option value="Retenciones IVA / ISLR">Retenciones IVA / ISLR</option>
+                  <option value="Libros de Compra y Venta">Libros de Compra y Venta</option>
+                  <option value="Estados Financieros Mensuales">Estados Financieros Mensuales</option>
+                  <option value="Cierre Contable del Mes">Cierre Contable del Mes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rep-periodo">Periodo (Mes)</label>
+                <input type="month" id="rep-periodo" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rep-limite">Fecha Entrega</label>
+                <input type="date" id="rep-limite" class="form-control" />
+              </div>
+            </div>
+            <div class="balance-bar">
+              <span class="u-text-muted">Mantén al día el estado de cumplimiento de cada empresa gestionada.</span>
+              <button type="button" id="btn-add-reporte-mes" class="btn btn--primary">+ Agregar Reporte</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Control de Reportes del Mes</h2>
+              <span id="reportes-mes-badge" class="badge badge--success">0 entregados</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Empresa</th>
+                    <th>Reporte / Obligación</th>
+                    <th class="u-w-15">Periodo</th>
+                    <th class="u-w-15">Fecha Entrega</th>
+                    <th class="u-text-center u-w-15">Estado</th>
+                    <th class="u-text-center u-w-22">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="reportes-mes-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 4B: RECORDATORIOS
+             =============================================================== -->
+        <section id="dash-view-recordatorios" class="view dash-view" data-title="Mi Dashboard · Recordatorios">
+          <div class="stat-grid">
+            <div class="stat stat--danger">
+              <div class="stat__label">Vencidos</div>
+              <div id="rem-kpi-vencidos" class="stat__value">0</div>
+            </div>
+            <div class="stat stat--warning">
+              <div class="stat__label">Hoy / Próximos 7 días</div>
+              <div id="rem-kpi-proximos" class="stat__value">0</div>
+            </div>
+            <div class="stat stat--primary">
+              <div class="stat__label">Programados Pendientes</div>
+              <div id="rem-kpi-manuales" class="stat__value">0</div>
+            </div>
+            <div class="stat stat--success">
+              <div class="stat__label">Completados</div>
+              <div id="rem-kpi-completados" class="stat__value">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">+ Programar Recordatorio</h2>
+                <p class="card__subtitle">Crea avisos de pagos a realizar, trabajos sin terminar, cobros o tareas personales</p>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--dash-4">
+              <div class="form-group">
+                <label class="form-label" for="rem-titulo">Título / Descripción</label>
+                <input type="text" id="rem-titulo" class="form-control" placeholder="Ej: Pagar IVA, entregar balance, cobrar iguala..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rem-tipo">Tipo</label>
+                <select id="rem-tipo" class="form-control">
+                  <option value="PAGO">Pago pendiente a realizar</option>
+                  <option value="TRABAJO">Trabajo sin terminar</option>
+                  <option value="COBRO">Recordatorio de cobro</option>
+                  <option value="PERSONAL">Personalizado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rem-fecha">Fecha</label>
+                <input type="date" id="rem-fecha" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rem-hora">Hora</label>
+                <input type="time" id="rem-hora" class="form-control" value="09:00" />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--dash-2 u-mt-2">
+              <div class="form-group">
+                <label class="form-label" for="rem-empresa">Empresa / Cliente (opcional)</label>
+                <input type="text" id="rem-empresa" class="form-control" list="rem-companies-datalist" placeholder="Ej: Inversiones Globales C.A. o General" />
+                <datalist id="rem-companies-datalist"></datalist>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rem-prioridad">Prioridad</label>
+                <select id="rem-prioridad" class="form-control">
+                  <option value="alta">Alta</option>
+                  <option value="media" selected>Media</option>
+                  <option value="baja">Baja</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="balance-bar">
+              <span class="u-text-muted">Contapp te avisará con notificación de escritorio al llegar la fecha y hora programadas.</span>
+              <button type="button" id="btn-add-rem" class="btn btn--primary">+ Guardar Recordatorio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Agenda Unificada de Recordatorios</h2>
+                <p class="card__subtitle">Combina tus avisos manuales con cobros pendientes, reportes por entregar y declaración de IVA</p>
+              </div>
+              <div class="card__tools">
+                <select id="rem-filter" class="form-control" aria-label="Filtrar recordatorios">
+                  <option value="activos">Todos activos</option>
+                  <option value="vencidos">Solo vencidos</option>
+                  <option value="hoy">Para hoy</option>
+                  <option value="proximos">Próximos 7 días</option>
+                  <option value="PAGO">Pagos a realizar</option>
+                  <option value="TRABAJO">Trabajos sin terminar</option>
+                  <option value="COBRO">Cobros pendientes</option>
+                  <option value="PERSONAL">Personalizados</option>
+                  <option value="completados">Completados</option>
+                </select>
+                <span id="rem-count-badge" class="badge badge--info">0 avisos</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="u-w-12">Origen</th>
+                    <th>Detalle</th>
+                    <th class="u-w-15">Empresa</th>
+                    <th class="u-w-15">Fecha / Hora</th>
+                    <th class="u-text-center u-w-12">Estado</th>
+                    <th class="u-text-center u-w-22">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="rem-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 5: CONFIGURACIÓN DEL IVA
+             =============================================================== -->
+        <section id="dash-view-iva" class="view dash-view" data-title="Mi Dashboard · Configuración del IVA">
+          <div class="report-grid">
+            <div class="card">
+              <div class="card__header">
+                <div>
+                  <h2 class="card__title">Parámetros Fiscales de IVA</h2>
+                  <p class="card__subtitle">Tasas vigentes para cálculos tributarios y retenciones</p>
+                </div>
+                <span id="iva-saved-badge" class="badge badge--info">Activo</span>
+              </div>
+
+              <div class="form-grid form-grid--dash-2">
+                <div class="form-group">
+                  <label class="form-label" for="iva-general">Alícuota General IVA (%)</label>
+                  <input type="number" id="iva-general" class="form-control" min="0" max="100" step="0.1" value="16" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="iva-reducida">Alícuota Reducida (%)</label>
+                  <input type="number" id="iva-reducida" class="form-control" min="0" max="100" step="0.1" value="8" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="iva-adicional">Alícuota Suntuaria / Adicional (%)</label>
+                  <input type="number" id="iva-adicional" class="form-control" min="0" max="100" step="0.1" value="31" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="iva-retencion">Retención Contribuyente Especial (%)</label>
+                  <input type="number" id="iva-retencion" class="form-control" min="0" max="100" step="1" value="75" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="iva-igtf">Alícuota IGTF Divisas (%)</label>
+                  <input type="number" id="iva-igtf" class="form-control" min="0" max="100" step="0.1" value="3" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="iva-dia-declaracion">Día Tope Declaración Mensual</label>
+                  <input type="number" id="iva-dia-declaracion" class="form-control" min="1" max="31" step="1" value="15" />
+                </div>
+              </div>
+
+              <div class="balance-bar">
+                <span class="u-text-muted">Se aplica a la calculadora y referencias fiscales.</span>
+                <button type="button" id="btn-save-iva" class="btn btn--primary">Guardar Configuración IVA</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <div>
+                  <h2 class="card__title">Calculadora Rápida de IVA y Retención</h2>
+                  <p class="card__subtitle">Simulación inmediata con tu configuración actual</p>
+                </div>
+              </div>
+
+              <div class="form-group u-mb-4">
+                <label class="form-label" for="calc-base-amount">Base Imponible ($)</label>
+                <input type="number" id="calc-base-amount" class="form-control u-text-right" min="0" step="0.01" placeholder="1000.00" value="1000" />
+              </div>
+
+              <div class="report">
+                <div class="report__header"><span>Concepto Fiscal</span><span>Monto Calculado ($)</span></div>
+                <div class="report__row"><span>Base Imponible</span><strong id="calc-res-base">$1,000.00</strong></div>
+                <div class="report__row"><span>IVA Débito Fiscal (<span id="calc-lbl-iva">16</span>%)</span><strong id="calc-res-iva" class="u-text-info">$160.00</strong></div>
+                <div class="report__row"><span>Total Factura con IVA</span><strong id="calc-res-total" class="u-text-primary">$1,160.00</strong></div>
+                <div class="report__row"><span>Retención IVA (<span id="calc-lbl-ret">75</span>%)</span><strong id="calc-res-retencion" class="u-text-warning">$120.00</strong></div>
+                <div class="report__row report__row--total"><span>Neto a Pagar tras Retención</span><span id="calc-res-neto">$1,040.00</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             DASH VISTA 6: MI PERFIL (Datos del Contador)
+             =============================================================== -->
+        <section id="dash-view-perfil" class="view dash-view" data-title="Mi Dashboard · Mi Perfil">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Perfil Profesional del Contador</h2>
+                <p class="card__subtitle">Datos de identificación profesional, colegiatura y contacto</p>
+              </div>
+              <span id="perfil-saved-badge" class="badge badge--success">Sincronizado</span>
+            </div>
+
+            <div class="form-grid form-grid--dash-2">
+              <div class="form-group">
+                <label class="form-label" for="perfil-nombre">Nombre Completo</label>
+                <input type="text" id="perfil-nombre" class="form-control" placeholder="Ej: Lic. Henry Puertas" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-cpc">N° CPC / Colegiatura</label>
+                <input type="text" id="perfil-cpc" class="form-control" placeholder="Ej: CPC-124580" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-rif">RIF Personal / Firma</label>
+                <input type="text" id="perfil-rif" class="form-control form-control--upper" placeholder="Ej: V-12345678-9" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-firma">Despacho / Firma Contable</label>
+                <input type="text" id="perfil-firma" class="form-control" placeholder="Ej: Puertas & Asociados Contadores" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-correo">Correo Electrónico</label>
+                <input type="email" id="perfil-correo" class="form-control" placeholder="Ej: contador@contapp.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-telefono">Teléfono / WhatsApp</label>
+                <input type="text" id="perfil-telefono" class="form-control" placeholder="Ej: +58 412-0000000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-especialidad">Especialidad</label>
+                <input type="text" id="perfil-especialidad" class="form-control" placeholder="Ej: Tributos, Auditoría y Transporte" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="perfil-tarifa">Honorario Base Mensual Sugerido ($)</label>
+                <input type="number" id="perfil-tarifa" class="form-control u-text-right" min="0" step="0.01" placeholder="150.00" />
+              </div>
+            </div>
+
+            <div class="balance-bar">
+              <span class="u-text-muted">Tus datos se muestran en el panel lateral y respaldan tu gestión en ContApp.</span>
+              <button type="button" id="btn-save-perfil" class="btn btn--primary">Guardar Mi Perfil</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Preferencias de la Aplicación</h2>
+                <p class="card__subtitle">Comportamiento de inicio de Contapp en Windows</p>
+              </div>
+              <span id="autolaunch-status-badge" class="badge badge--warning">Desactivado</span>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="pref-open-at-login" />
+              <span>Iniciar Contapp automáticamente cuando inicie Windows</span>
+            </label>
+            <p id="autolaunch-note" class="u-text-muted u-mt-2">Puedes activar o desactivar el inicio automático en cualquier momento.</p>
+
+            <div class="balance-bar">
+              <span id="migration-note" class="u-text-muted">Archivo de configuración: <code>data_empresas/app_settings.json</code></span>
+              <button type="button" id="btn-migrate-legacy" class="btn btn--secondary btn--sm">Buscar datos anteriores</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Licencia / Token Interno</h2>
+                <p class="card__subtitle">Prueba completa de 1 mes (30 días) al instalar; cada clave de activación extiende 3 meses (90 días) y es de un solo uso</p>
+              </div>
+              <span id="token-status-badge" class="badge badge--success">Prueba 30 días</span>
+            </div>
+
+            <div class="balance-bar">
+              <span id="token-status-detail" class="u-text-muted">Activa una clave o usa el archivo VALIDACION_CONTAPP.txt antes de iniciar.</span>
+              <div class="entry-edit-actions">
+                <button type="button" id="btn-open-notepad-license" class="btn btn--secondary btn--sm">Abrir Bloc de notas</button>
+                <button type="button" id="btn-open-token-modal" class="btn btn--primary btn--sm">
+                  <svg class="icon icon--sm"><use href="#i-key" /></svg>
+                  <span>Activar Clave</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MÓDULO 3: LIBROS FISCALES DE IVA (VENTA Y COMPRA · VENEZUELA)
+       ===================================================================== -->
+  <div id="screen-fiscal" class="app-shell u-hidden">
+    <aside class="sidebar" id="sidebar-fiscal">
+      <div class="sidebar__header">
+        <span class="sidebar__brand">ContApp</span>
+        <button id="btn-toggle-sidebar-fiscal" class="sidebar__toggle" title="Contraer/Expandir menú" type="button">
+          <svg class="icon"><use href="#i-chevron" /></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__company">
+        <span class="sidebar__company-label">Entidad activa</span>
+        <div id="fiscal-company-name" class="sidebar__company-name" title="Ninguna seleccionada">Ninguna seleccionada</div>
+        <button id="btn-fiscal-manage-company" class="btn btn--secondary btn--sm btn--block" type="button">Cambiar</button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-item fiscal-nav-item is-active" data-fiscal-tab="ventas" title="Libro de Ventas" type="button">
+          <svg class="icon"><use href="#i-chart" /></svg>
+          <span class="nav-item__text">Libro de Ventas</span>
+        </button>
+        <button class="nav-item fiscal-nav-item" data-fiscal-tab="compras" title="Libro de Compras" type="button">
+          <svg class="icon"><use href="#i-file" /></svg>
+          <span class="nav-item__text">Libro de Compras</span>
+        </button>
+        <button class="nav-item fiscal-nav-item" data-fiscal-tab="resumen" title="Resumen por Libro" type="button">
+          <svg class="icon"><use href="#i-percent" /></svg>
+          <span class="nav-item__text">Resumen por Libro</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button id="btn-fiscal-export-all" class="btn btn--primary btn--sm btn--block" title="Exportar Libros de Ventas y Compras PDF" type="button">
+          <svg class="icon"><use href="#i-pdf" /></svg>
+          <span class="btn__text">Reporte Fiscal PDF</span>
+        </button>
+        <button id="btn-go-companies-from-fiscal" class="btn btn--secondary btn--sm btn--block" title="Ir a Empresas" type="button">
+          <svg class="icon"><use href="#i-briefcase" /></svg>
+          <span class="btn__text">Ir a Empresas</span>
+        </button>
+        <button id="btn-go-dashboard-from-fiscal" class="btn btn--secondary btn--sm btn--block" title="Ir a Mi Dashboard" type="button">
+          <svg class="icon"><use href="#i-user" /></svg>
+          <span class="btn__text">Mi Dashboard</span>
+        </button>
+        <button id="btn-go-home-from-fiscal" class="btn btn--secondary btn--sm btn--block" title="Volver al Menú Principal" type="button">
+          <svg class="icon"><use href="#i-grid" /></svg>
+          <span class="btn__text">Menú Principal</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="fiscal-topbar-title" class="topbar__title">Libros de Venta y Compra · IVA Venezuela</h1>
+          <div class="topbar__subtitle">Reglamento General de la Ley del IVA (Arts. 70–78) · Ventas y Compras IVA</div>
+        </div>
+        <div class="topbar__actions">
+          <span id="fiscal-topbar-company" class="badge badge--warning">Sin entidad</span>
+          <button id="btn-fiscal-theme" class="btn btn--secondary btn--sm" title="Cambiar tema" type="button">
+            <svg class="icon"><use class="theme-icon-ref" href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VISTA: Libros de Venta y Compra (Ley del IVA · Venezuela) -->
+        <section id="view-libros-iva" class="view is-active" data-title="Libros de Venta y Compra (IVA Venezuela)">
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Libros Fiscales de IVA · Venezuela (SENIAT)</h2>
+                <p class="card__subtitle">Reglamento General de la Ley del IVA (Arts. 70–78) · Resumen por libro</p>
+              </div>
+              <div class="card__tools">
+                <input type="month" id="iva-book-period" class="form-control" aria-label="Periodo fiscal" />
+                <button type="button" id="btn-iva-book-all-periods" class="btn btn--secondary btn--sm">Todos</button>
+                <button type="button" id="btn-iva-book-pdf" class="btn btn--primary btn--sm">
+                  <svg class="icon icon--sm"><use href="#i-pdf" /></svg>
+                  <span>PDF Fiscal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="fiscal-tabs" role="tablist">
+              <button type="button" class="btn btn--primary btn--sm fiscal-tab is-active" data-fiscal-tab="ventas">Libro de Ventas</button>
+              <button type="button" class="btn btn--secondary btn--sm fiscal-tab" data-fiscal-tab="compras">Libro de Compras</button>
+              <button type="button" class="btn btn--secondary btn--sm fiscal-tab" data-fiscal-tab="resumen">Resumen por Libro</button>
+            </div>
+          </div>
+
+          <!-- Asistente IA para Libros de Venta y Compra -->
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">Asistente IA · Lectura de Facturas y Documentos Fiscales</h3>
+                <p class="card__subtitle">Sube una foto, PDF, Word (.docx) o Excel para llenar automáticamente el formulario de Ventas o Compras y corrige por chat</p>
+              </div>
+              <span id="fiscal-ai-target-badge" class="badge badge--info">Destino: Libro de Ventas</span>
+            </div>
+
+            <div class="ai-grid">
+              <div class="ai-upload">
+                <div id="fiscal-ai-dropzone" class="ai-dropzone" role="button" tabindex="0" title="Haz clic o arrastra una factura o documento">
+                  <img id="fiscal-ai-preview" class="ai-preview u-hidden" alt="Vista previa del documento fiscal" />
+                  <div id="fiscal-ai-doc-preview" class="ai-doc-preview u-hidden">
+                    <svg class="icon"><use href="#i-file" /></svg>
+                    <div id="fiscal-ai-doc-badge" class="badge badge--info">Documento</div>
+                    <div id="fiscal-ai-doc-meta" class="ai-upload__meta"></div>
+                  </div>
+                  <div id="fiscal-ai-dropzone-empty">
+                    <svg class="icon"><use href="#i-image" /></svg>
+                    <div>Arrastra factura, reporte Z, PDF, Word o Excel</div>
+                    <div class="ai-upload__meta">PNG, JPG, WEBP, PDF, DOCX, XLSX, XLS, CSV</div>
+                  </div>
+                </div>
+                <div id="fiscal-ai-file-name" class="ai-upload__meta u-hidden"></div>
+                <input type="text" id="fiscal-ai-note" class="form-control" placeholder="Nota opcional (ej: retención 75%, factura exenta...)" />
+                <div class="ai-upload__actions">
+                  <button type="button" id="btn-fiscal-ai-pick" class="btn btn--secondary btn--sm">Subir Archivo</button>
+                  <button type="button" id="btn-fiscal-ai-clear" class="btn btn--danger btn--sm u-hidden">Quitar</button>
+                  <button type="button" id="btn-fiscal-ai-analyze" class="btn btn--primary btn--sm" disabled>
+                    <svg class="icon icon--sm"><use href="#i-sparkles" /></svg>
+                    <span>Analizar</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ai-chat">
+                <div id="fiscal-ai-messages" class="ai-chat__messages">
+                  <div class="ai-msg ai-msg--assistant">Sube una factura, nota de crédito/débito, reporte Z, PDF, Word o Excel. Rellenaré los campos del libro activo para que revises y guardes.</div>
+                </div>
+                <form id="fiscal-ai-form" class="ai-chat__form">
+                  <input type="text" id="fiscal-ai-input" class="form-control" placeholder="Ej: es Nota de Crédito, cambia retención a 75% o IVA 8%..." />
+                  <button type="submit" id="btn-fiscal-ai-send" class="btn btn--primary btn--sm">
+                    <svg class="icon icon--sm"><use href="#i-send" /></svg>
+                    <span>Enviar</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL: Libro de Ventas -->
+          <div id="fiscal-panel-ventas" class="fiscal-panel is-active">
+            <div class="stat-grid">
+              <div class="stat stat--info">
+                <div class="stat__label">Total Ventas c/IVA</div>
+                <div id="lv-kpi-total" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--primary">
+                <div class="stat__label">Base Imponible</div>
+                <div id="lv-kpi-base" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--warning">
+                <div class="stat__label">IVA Débito Fiscal</div>
+                <div id="lv-kpi-iva" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--success">
+                <div class="stat__label">IVA Retenido (Comprador)</div>
+                <div id="lv-kpi-ret" class="stat__value">$0.00</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">+ Registrar Documento en Libro de Ventas</h3>
+                <span class="badge badge--info">Art. 76–78 Regl. IVA</span>
+              </div>
+
+              <div class="form-grid form-grid--fiscal-4">
+                <div class="form-group">
+                  <label class="form-label" for="lv-date">Fecha</label>
+                  <input type="date" id="lv-date" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-doctype">Tipo Documento</label>
+                  <select id="lv-doctype" class="form-control">
+                    <option value="FAC">Factura (FAC)</option>
+                    <option value="REP/Z">Reporte Z (Máq. Fiscal)</option>
+                    <option value="ND">Nota de Débito (ND)</option>
+                    <option value="NC">Nota de Crédito (NC - Resta)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-optype">Tipo Comprador</label>
+                  <select id="lv-optype" class="form-control">
+                    <option value="Contribuyente">Contribuyente</option>
+                    <option value="No Contribuyente">No Contribuyente</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-rif">RIF Comprador</label>
+                  <input type="text" id="lv-rif" class="form-control form-control--upper" placeholder="J-12345678-0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-name">Nombre / Razón Social</label>
+                  <input type="text" id="lv-name" class="form-control" placeholder="Cliente o Resumen Diario" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-from">N° Factura / Z (Del)</label>
+                  <input type="text" id="lv-from" class="form-control" placeholder="00000001" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-to">Hasta (Al · opcional)</label>
+                  <input type="text" id="lv-to" class="form-control" placeholder="00000025" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-control">N° Control</label>
+                  <input type="text" id="lv-control" class="form-control" placeholder="00-000001" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-affected">Factura Afectada (ND/NC)</label>
+                  <input type="text" id="lv-affected" class="form-control" placeholder="Opcional" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-base">Base Imponible</label>
+                  <input type="number" id="lv-base" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-rate">Alícuota IVA (%)</label>
+                  <input type="number" id="lv-rate" class="form-control u-text-right" min="0" max="100" step="0.1" value="16" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-exempt">Exentas / No Gravadas</label>
+                  <input type="number" id="lv-exempt" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-export">Exportaciones (0%)</label>
+                  <input type="number" id="lv-export" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-ret-pct">Retención IVA (%)</label>
+                  <select id="lv-ret-pct" class="form-control">
+                    <option value="0">0% (Sin retención)</option>
+                    <option value="75">75%</option>
+                    <option value="100">100%</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-voucher">N° Comprobante Ret.</label>
+                  <input type="text" id="lv-voucher" class="form-control" placeholder="20261200000001" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lv-voucher-date">Fecha Comprobante</label>
+                  <input type="date" id="lv-voucher-date" class="form-control" />
+                </div>
+              </div>
+
+              <div class="balance-bar">
+                <div class="balance-bar__totals">
+                  <div>Débito Fiscal: <strong id="lv-preview-iva" class="u-text-warning">$0.00</strong></div>
+                  <div>Total c/IVA: <strong id="lv-preview-total" class="u-text-info">$0.00</strong></div>
+                  <div>IVA Retenido: <strong id="lv-preview-ret" class="u-text-success">$0.00</strong></div>
+                </div>
+                <button type="button" id="btn-lv-add" class="btn btn--primary">+ Agregar Venta</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Registro de Ventas y Servicios</h3>
+                <span id="lv-count-badge" class="badge badge--info">0 documentos</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table table--grid table--fiscal">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="u-text-center">Op.</th>
+                      <th rowspan="2">Fecha</th>
+                      <th colspan="3" class="u-text-center">Documento</th>
+                      <th colspan="2" class="u-text-center">Comprador</th>
+                      <th rowspan="2" class="u-text-right">Total c/IVA</th>
+                      <th rowspan="2" class="u-text-right">Exentas</th>
+                      <th rowspan="2" class="u-text-right">Export.</th>
+                      <th rowspan="2" class="u-text-right">Base Imp.</th>
+                      <th rowspan="2" class="u-text-right">% IVA</th>
+                      <th rowspan="2" class="u-text-right">Débito Fiscal</th>
+                      <th rowspan="2" class="u-text-right">IVA Ret.</th>
+                      <th rowspan="2">Comprob.</th>
+                      <th rowspan="2" class="u-text-center">Acción</th>
+                    </tr>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>N° Fac/Z (Del–Al)</th>
+                      <th>Control / Afect.</th>
+                      <th>RIF</th>
+                      <th>Nombre / Razón Social</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lv-table-body"></tbody>
+                  <tfoot>
+                    <tr class="table__foot table__foot--total">
+                      <td colspan="7">TOTALES LIBRO DE VENTAS</td>
+                      <td id="lv-tot-total" class="u-text-right">$0.00</td>
+                      <td id="lv-tot-exempt" class="u-text-right">$0.00</td>
+                      <td id="lv-tot-export" class="u-text-right">$0.00</td>
+                      <td id="lv-tot-base" class="u-text-right">$0.00</td>
+                      <td class="u-text-right">-</td>
+                      <td id="lv-tot-iva" class="u-text-right u-text-warning">$0.00</td>
+                      <td id="lv-tot-ret" class="u-text-right u-text-success">$0.00</td>
+                      <td colspan="2"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL: Libro de Compras -->
+          <div id="fiscal-panel-compras" class="fiscal-panel">
+            <div class="stat-grid">
+              <div class="stat stat--info">
+                <div class="stat__label">Total Compras c/IVA</div>
+                <div id="lc-kpi-total" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--primary">
+                <div class="stat__label">Base Imponible</div>
+                <div id="lc-kpi-base" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--warning">
+                <div class="stat__label">IVA Crédito Fiscal</div>
+                <div id="lc-kpi-iva" class="stat__value">$0.00</div>
+              </div>
+              <div class="stat stat--success">
+                <div class="stat__label">IVA Retenido (Proveedor)</div>
+                <div id="lc-kpi-ret" class="stat__value">$0.00</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">+ Registrar Documento en Libro de Compras</h3>
+                <span class="badge badge--info">Art. 75 Regl. IVA</span>
+              </div>
+
+              <div class="form-grid form-grid--fiscal-4">
+                <div class="form-group">
+                  <label class="form-label" for="lc-date">Fecha</label>
+                  <input type="date" id="lc-date" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-doctype">Tipo Documento</label>
+                  <select id="lc-doctype" class="form-control">
+                    <option value="FAC">Factura (FAC)</option>
+                    <option value="ND">Nota de Débito (ND)</option>
+                    <option value="NC">Nota de Crédito (NC - Resta)</option>
+                    <option value="IMP">Planilla Importación (DUA)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-optype">Tipo Operación</label>
+                  <select id="lc-optype" class="form-control">
+                    <option value="Compra">Compra Nacional</option>
+                    <option value="Servicio">Servicio</option>
+                    <option value="Importación">Importación</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-rif">RIF Proveedor</label>
+                  <input type="text" id="lc-rif" class="form-control form-control--upper" placeholder="J-98765432-1" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-name">Nombre / Razón Social</label>
+                  <input type="text" id="lc-name" class="form-control" placeholder="Proveedor / Prestador" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-from">N° Factura / Planilla</label>
+                  <input type="text" id="lc-from" class="form-control" placeholder="00001234" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-control">N° Control</label>
+                  <input type="text" id="lc-control" class="form-control" placeholder="00-001234" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-affected">Factura Afectada (ND/NC)</label>
+                  <input type="text" id="lc-affected" class="form-control" placeholder="Opcional" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-base">Base Imponible</label>
+                  <input type="number" id="lc-base" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-rate">Alícuota IVA (%)</label>
+                  <input type="number" id="lc-rate" class="form-control u-text-right" min="0" max="100" step="0.1" value="16" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-exempt">Exentas / Sin Derecho CF</label>
+                  <input type="number" id="lc-exempt" class="form-control u-text-right" min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-ret-pct">Retención IVA (%)</label>
+                  <select id="lc-ret-pct" class="form-control">
+                    <option value="0">0% (Sin retención)</option>
+                    <option value="75">75%</option>
+                    <option value="100">100%</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-voucher">N° Comprobante Ret.</label>
+                  <input type="text" id="lc-voucher" class="form-control" placeholder="20261200000001" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lc-voucher-date">Fecha Comprobante</label>
+                  <input type="date" id="lc-voucher-date" class="form-control" />
+                </div>
+              </div>
+
+              <div class="balance-bar">
+                <div class="balance-bar__totals">
+                  <div>Crédito Fiscal: <strong id="lc-preview-iva" class="u-text-warning">$0.00</strong></div>
+                  <div>Total c/IVA: <strong id="lc-preview-total" class="u-text-info">$0.00</strong></div>
+                  <div>IVA Retenido: <strong id="lc-preview-ret" class="u-text-success">$0.00</strong></div>
+                </div>
+                <button type="button" id="btn-lc-add" class="btn btn--primary">+ Agregar Compra</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Registro de Compras y Servicios</h3>
+                <span id="lc-count-badge" class="badge badge--info">0 documentos</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table table--grid table--fiscal">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="u-text-center">Op.</th>
+                      <th rowspan="2">Fecha</th>
+                      <th colspan="3" class="u-text-center">Documento</th>
+                      <th colspan="2" class="u-text-center">Proveedor / Prestador</th>
+                      <th rowspan="2">Tipo Op.</th>
+                      <th rowspan="2" class="u-text-right">Total c/IVA</th>
+                      <th rowspan="2" class="u-text-right">Exentas</th>
+                      <th rowspan="2" class="u-text-right">Base Imp.</th>
+                      <th rowspan="2" class="u-text-right">% IVA</th>
+                      <th rowspan="2" class="u-text-right">Crédito Fiscal</th>
+                      <th rowspan="2" class="u-text-right">IVA Ret.</th>
+                      <th rowspan="2">Comprob.</th>
+                      <th rowspan="2" class="u-text-center">Acción</th>
+                    </tr>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>N° Factura</th>
+                      <th>Control / Afect.</th>
+                      <th>RIF</th>
+                      <th>Nombre / Razón Social</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lc-table-body"></tbody>
+                  <tfoot>
+                    <tr class="table__foot table__foot--total">
+                      <td colspan="8">TOTALES LIBRO DE COMPRAS</td>
+                      <td id="lc-tot-total" class="u-text-right">$0.00</td>
+                      <td id="lc-tot-exempt" class="u-text-right">$0.00</td>
+                      <td id="lc-tot-base" class="u-text-right">$0.00</td>
+                      <td class="u-text-right">-</td>
+                      <td id="lc-tot-iva" class="u-text-right u-text-warning">$0.00</td>
+                      <td id="lc-tot-ret" class="u-text-right u-text-success">$0.00</td>
+                      <td colspan="2"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL: Resumen por Libro (Ventas y Compras IVA) -->
+          <div id="fiscal-panel-resumen" class="fiscal-panel">
+            <div class="card">
+              <div class="card__header">
+                <div>
+                  <h3 class="card__title">Resumen por Libro · IVA (Ventas y Compras)</h3>
+                  <p class="card__subtitle">Resumen individual del período seleccionado para el Libro de Ventas y el Libro de Compras</p>
+                </div>
+                <span id="fiscal-res-status-badge" class="badge badge--info">Sin movimientos</span>
+              </div>
+
+              <div class="report-grid">
+                <div class="table-wrap">
+                  <table class="table table--grid">
+                    <thead>
+                      <tr>
+                        <th>RESUMEN LIBRO DE VENTAS</th>
+                        <th class="u-text-right">Base Imponible</th>
+                        <th class="u-text-right">Débito Fiscal</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fiscal-res-ventas-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="table table--grid">
+                    <thead>
+                      <tr>
+                        <th>RESUMEN LIBRO DE COMPRAS</th>
+                        <th class="u-text-right">Base Imponible</th>
+                        <th class="u-text-right">Crédito Fiscal</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fiscal-res-compras-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Panel lateral global: Asistente IA -->
+  <aside id="global-ai-drawer" class="ai-drawer" aria-label="Asistente IA global">
+    <div class="ai-drawer__header">
+      <div>
+        <h2 class="card__title">Asistente IA · Contapp</h2>
+        <p id="global-ai-context-label" class="card__subtitle">Contexto: Menú Principal</p>
+      </div>
+      <div class="ai-drawer__header-actions">
+        <button type="button" id="btn-global-ai-clear" class="btn btn--secondary btn--sm" title="Limpiar conversación">Limpiar</button>
+        <button type="button" id="btn-global-ai-close" class="btn btn--secondary btn--sm" title="Cerrar panel" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+
+    <div id="global-ai-messages" class="ai-drawer__messages">
+      <div class="ai-msg ai-msg--assistant">Hola. Pregúntame sobre la sección en la que estás, balances, impuestos, contratos o adjunta una foto, PDF, Word o Excel.</div>
+    </div>
+
+    <div id="global-ai-image-bar" class="ai-drawer__img-bar u-hidden">
+      <span id="global-ai-image-name" class="ai-upload__meta"></span>
+      <button type="button" id="btn-global-ai-remove-img" class="btn btn--danger btn--sm">Quitar</button>
+    </div>
+
+    <form id="global-ai-form" class="ai-drawer__form">
+      <button type="button" id="btn-global-ai-attach" class="btn btn--secondary btn--sm" title="Adjuntar imagen, PDF, Word o Excel">
+        <svg class="icon icon--sm"><use href="#i-image" /></svg>
+      </button>
+      <input type="text" id="global-ai-input" class="form-control" placeholder="Escribe tu consulta para la IA..." />
+      <button type="submit" id="btn-global-ai-send" class="btn btn--primary btn--sm" title="Enviar">
+        <svg class="icon icon--sm"><use href="#i-send" /></svg>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Modal: selección de entidad -->
+  <div id="company-modal" class="modal">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 class="card__title">Seleccionar Entidad / Empresa</h2>
+        <button id="btn-company-modal-close" class="btn btn--secondary btn--sm" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <p class="u-text-muted">
+          Selecciona la entidad a gestionar o crea una nueva. Cada empresa mantiene su propio registro contable
+          almacenado directamente en un archivo <strong>Excel (.xlsx)</strong>.
+        </p>
+
+        <div>
+          <span class="form-label">Empresas registradas</span>
+          <div id="modal-company-list" class="company-list"></div>
+        </div>
+
+        <div class="modal__section">
+          <span class="form-label u-mb-4">+ Registrar nueva empresa</span>
+          <div class="form-grid form-grid--company">
+            <div class="form-group">
+              <label class="form-label" for="new-company-rif">RIF (ID de la empresa)</label>
+              <input type="text" id="new-company-rif" class="form-control form-control--upper" placeholder="Ej: J-12345678-0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-company-name">Razón social / Nombre</label>
+              <input type="text" id="new-company-name" class="form-control" placeholder="Ej: Inversiones Globales C.A." />
+            </div>
+            <button type="button" id="btn-create-company" class="btn btn--primary">Registrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: token interno (vigencia 3 meses) -->
+  <div id="token-modal" class="modal">
+    <div class="modal__dialog modal__dialog--sm">
+      <div class="modal__header">
+        <h2 class="card__title">Token Interno · Contapp</h2>
+        <button id="btn-token-modal-close" class="btn btn--secondary btn--sm u-hidden" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__body">
+        <p id="token-modal-msg" class="u-text-strong">Ingresa un token interno válido para activar tu acceso por 3 meses (90 días).</p>
+        <p id="token-modal-meta" class="u-text-muted">También puedes pegarla tras <code>CLAVE=</code> en <code>VALIDACION_CONTAPP.txt</code>, guardar y pulsar <strong>Activar Clave</strong> (o reiniciar).</p>
+        <div class="form-group">
+          <label class="form-label" for="token-input">Clave de activación</label>
+          <input type="text" id="token-input" class="form-control form-control--upper u-mono" placeholder="CTAP-XXXX-XXXX-CCCC" autocomplete="off" />
+        </div>
+        <div id="token-error-msg" class="u-text-danger u-hidden"></div>
+        <div class="modal__actions">
+          <button type="button" id="btn-modal-open-notepad" class="btn btn--secondary btn--sm">Abrir Bloc de notas</button>
+          <button type="button" id="btn-activate-token" class="btn btn--primary">Activar Clave</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de actualización: preguntar inicio automático con Windows -->
+  <div id="startup-modal" class="modal">
+    <div class="modal__dialog modal__dialog--sm">
+      <div class="modal__header">
+        <h2 class="card__title">Inicio con Windows</h2>
+        <span id="startup-modal-version" class="badge badge--info">v1.1.0</span>
+      </div>
+      <div class="modal__body">
+        <p class="u-text-strong">¿Deseas que Contapp se inicie automáticamente apenas inicie Windows?</p>
+        <p class="u-text-muted">Podrás cambiar o desactivar esta opción en cualquier momento desde <strong>Mi Dashboard → Mi Perfil → Preferencias de la Aplicación</strong>.</p>
+        <div class="modal__actions">
+          <button type="button" id="btn-startup-no" class="btn btn--secondary">No, gracias</button>
+          <button type="button" id="btn-startup-yes" class="btn btn--primary">Sí, iniciar con Windows</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="pdf-reports.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

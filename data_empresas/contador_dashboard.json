@@ -1,0 +1,67 @@
+{
+  "profile": {
+    "nombre": "Lic. Contador Público",
+    "cpc": "CPC-00000",
+    "rif": "V-00000000-0",
+    "firma": "ContApp Despacho Contable",
+    "correo": "contador@contapp.com",
+    "telefono": "+58 412-0000000",
+    "especialidad": "Contabilidad General, Tributos y Auditoría",
+    "tarifa": 150
+  },
+  "iva": {
+    "general": 16,
+    "reducida": 8,
+    "adicional": 31,
+    "retencion": 75,
+    "igtf": 3,
+    "diaDeclaracion": 15
+  },
+  "cobros": [
+    {
+      "id": "cob-1",
+      "empresa": "Cliente Ejemplo C.A.",
+      "concepto": "Iguala Contable (2026-12)",
+      "monto": 150,
+      "fecha": "2026-12-24",
+      "pagado": false
+    }
+  ],
+  "contratos": [
+    {
+      "id": "con-1",
+      "empresa": "Cliente Ejemplo C.A.",
+      "servicio": "Contabilidad Mensual + Declaraciones IVA/ISLR",
+      "honorario": 150,
+      "vigencia": "2026-12-31",
+      "activo": true
+    }
+  ],
+  "reportesMes": [
+    {
+      "id": "rep-1",
+      "empresa": "General / Cartera",
+      "tipo": "Declaración IVA",
+      "periodo": "2026-12",
+      "limite": "2026-12-24",
+      "entregado": false
+    }
+  ],
+  "contractTemplates": [
+    {
+      "id": "tpl-servicios-contables",
+      "name": "Contrato de Servicios Contables",
+      "html": "<h1 class=\"doc-align-center\">CONTRATO DE PRESTACIÓN DE SERVICIOS CONTABLES</h1><p class=\"doc-align-right\">Fecha: {{fecha.hoy}}</p><hr><p class=\"doc-align-justify\">Entre <strong>{{perfil.nombre}}</strong>, Contador Público Colegiado bajo el número <strong>{{perfil.cpc}}</strong>, RIF <strong>{{perfil.rif}}</strong>, en representación de <strong>{{perfil.firma}}</strong>, correo electrónico {{perfil.correo}}, teléfono {{perfil.telefono}} (en adelante <strong>EL CONTADOR</strong>); y por la otra parte la entidad <strong>{{empresa.nombre}}</strong>, identificada con el RIF <strong>{{empresa.rif}}</strong> (en adelante <strong>EL CLIENTE</strong>), se conviene en celebrar el presente contrato bajo las siguientes cláusulas:</p><h2>PRIMERA · OBJETO DEL CONTRATO</h2><p class=\"doc-align-justify\">EL CONTADOR se obliga a prestar a EL CLIENTE los servicios profesionales de: <strong>{{contrato.servicio}}</strong>, con especialidad en {{perfil.especialidad}}, correspondientes al periodo contable <strong>{{empresa.periodo}}</strong> y sucesivos.</p><h2>SEGUNDA · HONORARIOS Y FORMA DE PAGO</h2><p class=\"doc-align-justify\">Como contraprestación por los servicios prestados, EL CLIENTE pagará mensualmente a EL CONTADOR la cantidad de <strong>{{contrato.honorario}}</strong> dentro de los primeros cinco (5) días hábiles de cada mes ({{fecha.mes_actual}} en curso).</p><h2>TERCERA · OBLIGACIONES DE LAS PARTES</h2><ul><li>EL CLIENTE entregará oportunamente facturas, estados de cuenta y soportes contables.</li><li>EL CONTADOR mantendrá estricta confidencialidad sobre la información financiera y fiscal.</li><li>Los informes y libros se entregarán en formato digital (Excel / PDF) al cierre de cada periodo.</li></ul><h2>CUARTA · VIGENCIA</h2><p class=\"doc-align-justify\">El presente contrato permanecerá vigente hasta el <strong>{{contrato.vigencia}}</strong>, pudiendo renovarse de mutuo acuerdo por escrito.</p><hr><p class=\"doc-align-center\"><strong>Por EL CONTADOR</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Por EL CLIENTE</strong></p><p class=\"doc-align-center\">{{perfil.nombre}} ({{perfil.cpc}}) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{empresa.nombre}} ({{empresa.rif}})</p>"
+    },
+    {
+      "id": "tpl-asesoria-tributaria",
+      "name": "Asesoría Tributaria (IVA / ISLR)",
+      "html": "<h1 class=\"doc-align-center\">CONTRATO DE ASESORÍA TRIBUTARIA Y CUMPLIMIENTO FISCAL</h1><p class=\"doc-align-right\">Emitido el: {{fecha.hoy}}</p><hr><p class=\"doc-align-justify\">Reunidos <strong>{{perfil.nombre}}</strong> ({{perfil.cpc}} · {{perfil.firma}}), RIF {{perfil.rif}}, y la empresa <strong>{{empresa.nombre}}</strong>, RIF <strong>{{empresa.rif}}</strong>, acuerdan el servicio tributario para el periodo <strong>{{empresa.periodo}}</strong>.</p><h2>ALCANCE DEL SERVICIO</h2><ol><li>Revisión y elaboración de libros fiscales de compra y venta.</li><li>Cálculo y presentación mensual de declaraciones de IVA y retenciones.</li><li>Asesoramiento permanente en materia fiscal ({{contrato.servicio}}).</li></ol><h2>HONORARIOS Y VIGENCIA</h2><p class=\"doc-align-justify\">El honorario mensual acordado es de <strong>{{contrato.honorario}}</strong>, vigente hasta el <strong>{{contrato.vigencia}}</strong>.</p><hr><p class=\"doc-align-center\">Contacto: {{perfil.correo}} · {{perfil.telefono}}</p>"
+    },
+    {
+      "id": "tpl-carta-compromiso",
+      "name": "Carta de Compromiso Profesional",
+      "html": "<h1 class=\"doc-align-center\">CARTA DE COMPROMISO PROFESIONAL</h1><p class=\"doc-align-right\">{{fecha.hoy}}</p><p>Señores:<br><strong>{{empresa.nombre}}</strong><br>RIF: {{empresa.rif}}</p><p class=\"doc-align-justify\">Por medio de la presente confirmamos la aceptación y términos del encargo profesional correspondiente a <strong>{{contrato.servicio}}</strong> para el periodo <strong>{{empresa.periodo}}</strong>.</p><p class=\"doc-align-justify\">Los honorarios mensuales ascienden a <strong>{{contrato.honorario}}</strong> (tarifa base de referencia: {{perfil.tarifa}}), con vigencia hasta el <strong>{{contrato.vigencia}}</strong>.</p><p>Atentamente,</p><p><strong>{{perfil.nombre}}</strong><br>{{perfil.cpc}} · {{perfil.firma}}<br>{{perfil.correo}} · {{perfil.telefono}}</p>"
+    }
+  ]
+}

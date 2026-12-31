@@ -1,0 +1,16 @@
+============================================================
+CONTAPP - VALIDACION DE LICENCIA (BLOC DE NOTAS)
+============================================================
+Estado: ACTIVA - 30 día(s) restante(s)
+Modalidad: PRUEBA COMPLETA (1 MES / 30 DÍAS)
+Activado el: 29/12/2026, 17:33:09
+Vence el: 28/1/2027, 17:33:09
+Archivo de claves: C:\Users\Okamii\Desktop\Desarrollo\madre\Contapp\data_empresas\claves.json
+Ultimo resultado: Error: La clave no existe en claves.json.
+------------------------------------------------------------
+Para activar o renovar por 3 meses (90 dias):
+1. Pega una clave sin usar de claves.json despues de CLAVE=
+2. Guarda este archivo (Ctrl+S)
+3. Abre Contapp (o pulsa "Validar Bloc de notas" en Mi Perfil)
+CLAVE=
+============================================================

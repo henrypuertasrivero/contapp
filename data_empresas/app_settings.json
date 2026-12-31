@@ -1,0 +1,17 @@
+{
+  "openAtLogin": false,
+  "startupPromptedVersion": "1.1.0",
+  "lastVersion": "1.1.0",
+  "dataDir": "C:\\Users\\Okamii\\Desktop\\Desarrollo\\madre\\Contapp\\data_empresas",
+  "migratedSources": [
+    "C:\\Users\\Okamii\\AppData\\Roaming\\my-app\\data_empresas",
+    "C:\\Users\\Okamii\\AppData\\Roaming\\ContApp\\data_empresas"
+  ],
+  "lastMigration": {
+    "at": "2026-12-29T23:28:51.738Z",
+    "companiesAdded": 0,
+    "excelCopied": 0,
+    "profileMigrated": false
+  },
+  "updatedAt": "2026-12-29T23:28:51.738Z"
+}
